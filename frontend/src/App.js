@@ -6,7 +6,6 @@ import ProtectedRoute from './components/ProtectedRoute';
 import Navigation from './components/Navigation';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
-import TrackDuty from './pages/TrackDuty';
 import TrackPublic from './pages/TrackPublic';
 import GenerateLinkSimple from './pages/GenerateLinkSimple';
 import GenerateFinal from './pages/GenerateFinal';
@@ -20,6 +19,24 @@ import './App.css';
  * Sets up routing and providers for the entire application
  */
 function App() {
+  React.useEffect(() => {
+    const onKeyDown = (e) => {
+      // Prevent Backspace from navigating back when focus is not in an editable field
+      if (e.key === 'Backspace') {
+        const target = e.target;
+        const tag = target && target.tagName && target.tagName.toLowerCase();
+        const type = target && target.type && target.type.toLowerCase();
+        const isEditable = tag === 'input' || tag === 'textarea' || target.isContentEditable;
+        const inputTypes = ['text', 'email', 'password', 'search', 'tel', 'url', 'number'];
+        if (!isEditable || (tag === 'input' && !inputTypes.includes(type))) {
+          e.preventDefault();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
   return (
     <Router>
       <AuthProvider>

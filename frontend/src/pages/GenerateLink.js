@@ -30,7 +30,9 @@ const GenerateLink = () => {
       );
       setLinkInfo(resp.data);
     } catch (err) {
-      setError(err.response?.data?.error || 'Failed to create link');
+      console.error('[GenerateLink] createSelfDuty error:', err);
+      const serverMsg = err.response?.data?.error || err.response?.data?.detail || err.message;
+      setError(serverMsg || 'Failed to create link');
     }
   };
 

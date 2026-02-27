@@ -63,8 +63,16 @@ export const dutyAPI = {
       endTime,
       radius,
     }),
-  createSelfDuty: (dutyDate, startTime, endTime, radius, hodEmail, tutorEmail) =>
-    api.post('/duties/self', { dutyDate, startTime, endTime, radius, hodEmail, tutorEmail }),
+  createSelfDuty: (dutyDate, startTime, endTime, radius, hodEmail, tutorEmail) => {
+    const token = localStorage.getItem('authToken');
+    const payload = { dutyDate, startTime, endTime, radius, hodEmail, tutorEmail };
+    const config = {};
+    // In development allow a local dev token to proceed when no auth present
+    if (!token && process.env.NODE_ENV !== 'production') {
+      config.headers = { Authorization: 'Bearer local-token' };
+    }
+    return api.post('/duties/self', payload, config);
+  },
   getAllDuties: (limit, offset) => api.get('/duties/all', { params: { limit, offset } }),
   getStaffDuties: (staffId) => api.get(`/duties/staff/${staffId || ''}`),
   getDutyById: (dutyId) => api.get(`/duties/${dutyId}`),

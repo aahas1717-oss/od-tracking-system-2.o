@@ -10,12 +10,12 @@ import '../styles/LocationHistory.css';
  */
 const ViewHistoricalDuties = () => {
   const { user, hasRole } = useAuth();
-  const [staffMembers, setStaffMembers] = useState([]);
   const [selectedStaffId, setSelectedStaffId] = useState(user?.id || null);
   const [staffDuties, setStaffDuties] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (selectedStaffId) {
       fetchStaffDuties();

@@ -46,11 +46,13 @@ const TrackDuty = () => {
   const isViewer = isViewerRole || viewMode;
 
   // Fetch duty when component mounts
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     fetchDuty();
   }, [token]);
 
   // Start tracking if authenticated and consent given
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (isAuthenticated) {
       if (!isViewer && trackingConsent && !isTracking) {

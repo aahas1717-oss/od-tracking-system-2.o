@@ -16,6 +16,7 @@ const HistoricalLocationViewer = ({ dutyId, staffId }) => {
   const [statistics, setStatistics] = useState(null);
 
   // Fetch duties for selected date
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (selectedDate && staffId) {
       fetchDutiesForDate();
@@ -23,6 +24,7 @@ const HistoricalLocationViewer = ({ dutyId, staffId }) => {
   }, [selectedDate, staffId]);
 
   // Fetch locations when duty is selected
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (selectedDutyId) {
       fetchLocationHistory();
