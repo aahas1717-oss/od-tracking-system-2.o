@@ -1,0 +1,9 @@
+{
+  "name": "od-verification",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start:all": "powershell -ExecutionPolicy Bypass -File start-all.ps1",
+    "db:init": "cd backend && npm run db:init"
+  }
+}
